@@ -53,7 +53,7 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
-          context: ./src/${{ matrix.service }}
+          context: ./src/${{ matrix.service }}/${{ matrix.service == 'cartservice' && 'src' || '' }}
           file: ./src/${{ matrix.service }}/${{ matrix.service == 'cartservice' && 'src/' || '' }}Dockerfile
           push: true
           tags: ghcr.io/${{ env.REGISTRY_OWNER }}/online-boutique-${{ matrix.service }}:${{ github.sha }}
